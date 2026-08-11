@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<!-- saved from url=(0119)file:///Users/cassieflavin/Library/Messages/Attachments/59/09/92054C08-4E75-4B89-8D2D-FB2501028514/before-you-file.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before You File</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Before You File_files/css2" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E9EDF4;
+    --card:#FFFFFF;
+    --blueback:#1B3A6B;
+    --blueback-dark:#12294D;
+    --ink:#16203A;
+    --muted:#5A6A85;
+    --stamp:#B32B25;
+    --good:#2C6B4F;
+    --highlight:#FFE066;
+    --rule:#C9D3E2;
+    --display:"Anton","Arial Narrow",Impact,sans-serif;
+    --body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);
+    background-image:linear-gradient(180deg,rgba(27,58,107,.06),transparent 420px);
+    color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:32px 20px 80px}
+
+  .masthead{position:relative;background:var(--blueback);color:#fff;border-radius:6px;padding:34px 32px 30px;overflow:hidden}
+  .masthead::after{content:"";position:absolute;inset:6px;border:1px solid rgba(255,255,255,.28);border-radius:3px;pointer-events:none}
+  .eyebrow{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#9FB8DD;margin:0 0 14px}
+  h1{font-family:var(--display);font-weight:400;font-size:clamp(36px,7vw,66px);line-height:.92;text-transform:uppercase;margin:0 0 8px;max-width:16ch}
+  h1 em{font-style:normal;color:var(--highlight)}
+  .subtitle{font-family:var(--display);font-weight:400;font-size:clamp(18px,2.8vw,26px);line-height:1.05;text-transform:uppercase;letter-spacing:.02em;color:var(--highlight);margin:0 0 18px;max-width:30ch}
+  .masthead p{margin:0;max-width:58ch;color:#D6E1F1;font-size:16px}
+
+  /* intake strip */
+  .intake{background:var(--card);border:1px solid var(--rule);border-top:none;border-radius:0 0 6px 6px;margin:-6px 6px 0;display:grid;grid-template-columns:1.2fr 1.2fr 1fr .9fr}
+  .field{padding:14px 18px;border-left:1px solid var(--rule)}
+  .field:first-child{border-left:none;background:#FFFBE8}
+  .field label{display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+  .field:first-child label{color:var(--stamp)}
+  .field input{width:100%;border:none;border-bottom:1.5px solid var(--rule);background:transparent;font-family:var(--body);font-size:16px;font-weight:600;color:var(--ink);padding:3px 0}
+  .field:first-child input{border-bottom-color:#E0C86A}
+  .field input:focus{outline:none;border-bottom-color:var(--blueback)}
+
+  .rulebox{background:#fff;border:3px solid var(--stamp);border-radius:6px;padding:22px 24px;margin:22px 0 26px}
+  .rulebox h3{font-family:var(--display);font-weight:400;font-size:24px;text-transform:uppercase;margin:0 0 10px;color:var(--stamp)}
+  .rulebox p{margin:0 0 8px;font-size:16px;max-width:64ch}
+  .rulebox p:last-child{margin-bottom:0}
+  .rulebox b{font-weight:700}
+
+  .tracker{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;margin:0 0 22px;padding:12px 16px;background:rgba(233,237,244,.94);backdrop-filter:blur(6px);border:1px solid var(--rule);border-radius:6px}
+  .count{font-family:var(--display);font-size:26px;line-height:1;color:var(--blueback);white-space:nowrap}
+  .count span{color:var(--stamp)}
+  .bar{flex:1;height:9px;background:#D3DBE7;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--blueback);border-radius:99px;transition:width .35s ease}
+  .btn{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:9px 13px;border-radius:4px;border:1.5px solid var(--blueback);background:transparent;color:var(--blueback);cursor:pointer}
+  .btn:hover{background:var(--blueback);color:#fff}
+  .btn:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+
+  /* steps */
+  .step{position:relative;display:grid;grid-template-columns:74px 1fr;background:var(--card);border:1px solid var(--rule);border-radius:6px;margin-bottom:16px;overflow:hidden;transition:border-color .2s ease,box-shadow .2s ease,opacity .2s ease}
+  .step:hover{box-shadow:0 3px 14px rgba(22,32,58,.09)}
+  .step.done{border-color:#B9C6D9}
+  .step.done .inner{opacity:.5}
+  .step.waiting{opacity:.55}
+  .step.waiting .inner{pointer-events:none}
+  .step.waiting .subs input,.step.waiting .helper input{pointer-events:none}
+  .spine{background:var(--blueback);color:#fff;display:flex;align-items:flex-start;justify-content:center;padding-top:20px}
+  .spine b{font-family:var(--display);font-size:40px;line-height:1;font-weight:400;color:rgba(255,255,255,.92)}
+  .step.done .spine{background:var(--blueback-dark)}
+  .step.waiting .spine{background:#8595AE}
+  .inner{display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:start;padding:22px 22px 22px 20px;transition:opacity .25s ease}
+  .icon{width:64px;height:64px;color:var(--blueback)}
+  .icon svg{width:100%;height:100%;display:block}
+  .label{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--stamp);margin:2px 0 6px}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(22px,3.2vw,30px);line-height:1.04;text-transform:uppercase;letter-spacing:.01em;margin:0 0 8px}
+  .how{margin:0;color:var(--muted);font-size:16px;max-width:52ch}
+  .how strong{color:var(--ink);font-weight:600}
+  .how + .how{margin-top:8px}
+  mark{background:var(--highlight);color:var(--ink);padding:0 3px;border-radius:2px;font-weight:600}
+
+  .lockbar{
+    display:none;margin:0;padding:9px 22px;background:#EEF1F6;border-bottom:1px solid var(--rule);
+    font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+    grid-column:1/-1;
+  }
+  .step.waiting .lockbar{display:block}
+
+  .helper{margin:14px 0 0;padding:16px 18px;background:#F4F7FC;border:1px solid var(--rule);border-radius:5px}
+  .helper label{display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+  .helper input{width:100%;max-width:300px;padding:8px 11px;font-family:var(--mono);font-size:15.5px;font-weight:700;border:2px solid var(--blueback);border-radius:4px;background:#fff;color:var(--ink)}
+  .helper input:focus{outline:3px solid var(--highlight);outline-offset:1px}
+  .helper .out{margin:12px 0 0;font-size:15px;color:var(--muted)}
+  .helper .out b{display:block;margin-top:4px;padding:9px 11px;font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink);background:var(--highlight);border-radius:3px;word-break:break-word}
+  .helper .note{margin:10px 0 0;font-size:14px;color:var(--muted)}
+
+  /* AI prompt block */
+  .prompt{
+    margin:14px 0 0;background:#12294D;border-radius:5px;padding:16px 18px;color:#E6EDF8;
+    font-family:var(--mono);font-size:13.5px;line-height:1.6;white-space:pre-wrap;
+  }
+  .prompthead{
+    display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;
+    margin:14px 0 0;
+  }
+  .prompthead span{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  .subs{list-style:none;margin:14px 0 0;padding:0;border-top:1px dashed var(--rule)}
+  .subs li{border-bottom:1px dashed var(--rule)}
+  .subs label{display:flex;gap:11px;align-items:flex-start;padding:10px 2px;cursor:pointer;font-size:15.5px}
+  .subs input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;border:2px solid var(--blueback);border-radius:3px;background:#fff;cursor:pointer}
+  .subs input:checked{background:var(--blueback)}
+  .subs input:checked::after{content:"";display:block;width:5px;height:10px;margin:2px 0 0 5px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+  .subs input:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+  .subs label span b{display:block;font-weight:600}
+  .subs label span i{display:block;font-style:normal;color:var(--muted);font-size:14px}
+
+  .yesno{display:flex;gap:10px;margin:14px 0 0;flex-wrap:wrap}
+  .yesno label{display:inline-flex;align-items:center;gap:9px;cursor:pointer;padding:11px 18px;border:2px solid var(--rule);border-radius:5px;background:#fff;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .yesno input{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border:2px solid var(--muted);border-radius:50%;background:#fff;cursor:pointer}
+  .yesno input:checked{border-color:var(--stamp);background:radial-gradient(circle,var(--stamp) 0 45%,#fff 47%)}
+  .yesno input:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+  .yesno label:has(input:checked){border-color:var(--stamp);color:var(--stamp);background:#FFF6F5}
+  .condonly{display:none}
+  .condonly.on{display:block}
+  .na{margin:14px 0 0;padding:12px 14px;background:#F2F5F9;border:1px dashed var(--rule);border-radius:5px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:none}
+  .na.on{display:block}
+
+  .think{border-left:6px solid var(--highlight)}
+  .thinkbox{margin:14px 0 0}
+  .thinkbox label{display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .thinkbox textarea{width:100%;padding:12px 14px;font-family:var(--body);font-size:16px;font-weight:500;line-height:1.5;color:var(--ink);border:2px solid var(--blueback);border-radius:4px;background:#FFFDF3;resize:vertical;min-height:120px}
+  .thinkbox textarea:focus{outline:3px solid var(--highlight);outline-offset:1px;border-color:var(--blueback)}
+  .thinkbox .hint{margin:8px 0 0;font-size:14px;color:var(--muted);max-width:52ch}
+
+  .commit{display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:2px}
+  .commit input{appearance:none;-webkit-appearance:none;width:38px;height:38px;margin:0;border:2.5px solid var(--blueback);border-radius:5px;background:#fff;cursor:pointer}
+  .commit input:checked{background:var(--stamp);border-color:var(--stamp)}
+  .commit input:checked::after{content:"";display:block;width:10px;height:19px;margin:3px 0 0 10px;border:solid #fff;border-width:0 3.5px 3.5px 0;transform:rotate(45deg)}
+  .commit input:disabled{border-color:#C2CCDB;background:#F2F5F9;cursor:not-allowed}
+  .commit input:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+  .commit em{font-family:var(--mono);font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center;max-width:74px}
+
+  .stamp{position:absolute;right:16px;bottom:12px;font-family:var(--display);font-size:34px;letter-spacing:.06em;text-transform:uppercase;color:var(--stamp);border:4px solid var(--stamp);border-radius:5px;padding:3px 12px 1px;opacity:0;transform:rotate(-9deg) scale(1.7);transition:opacity .18s ease,transform .18s cubic-bezier(.2,1.5,.5,1);pointer-events:none}
+  .step.done .stamp{opacity:.82;transform:rotate(-9deg) scale(1)}
+
+  .certstep{position:relative;display:grid;grid-template-columns:74px 1fr;background:var(--card);border:3px solid var(--stamp);border-radius:6px;margin:26px 0 0;overflow:hidden}
+  .certstep .spine{background:var(--stamp);align-items:center;padding-top:0}
+  .certstep .spine svg{width:34px;height:34px;color:#fff}
+  .certbody{padding:24px 24px 26px}
+  .certbody .label{color:var(--stamp)}
+  .locked{display:flex;gap:10px;align-items:center;margin:14px 0 0;padding:12px 14px;background:#F2F5F9;border:1px dashed var(--rule);border-radius:5px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .certbtn{margin:16px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(20px,3.4vw,28px);text-transform:uppercase;letter-spacing:.02em;padding:16px 26px;width:100%;border:none;border-radius:5px;background:var(--stamp);color:#fff;cursor:pointer;transition:transform .12s ease,background .2s ease}
+  .certbtn:hover:enabled{background:#8F211C;transform:translateY(-1px)}
+  .certbtn:disabled{background:#D5DBE5;color:#8A97AA;cursor:not-allowed}
+  .certbtn:focus-visible{outline:3px solid var(--blueback);outline-offset:3px}
+  .err{margin:12px 0 0;font-size:15px;font-weight:600;color:var(--stamp);display:none}
+  .err.on{display:block}
+  .certout{display:none;margin:20px 0 0}
+  .certout.on{display:block}
+  .certout canvas{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:5px}
+  .certout .after{margin:14px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .certout .after p{margin:0;flex:1 1 240px;font-size:15px;color:var(--muted);min-width:200px}
+
+  .last{background:var(--blueback);color:#fff;border-radius:6px;padding:28px 30px;margin-top:26px}
+  .last h3{font-family:var(--display);font-weight:400;font-size:26px;text-transform:uppercase;margin:0 0 10px}
+  .last p{margin:0;color:#D6E1F1;max-width:60ch}
+  .last mark{background:var(--highlight)}
+
+  @media (max-width:860px){ .intake{grid-template-columns:1fr 1fr} .field:nth-child(3){border-left:none} .field:nth-child(n+3){border-top:1px solid var(--rule)} }
+  @media (max-width:700px){
+    body{font-size:16px}
+    .intake{grid-template-columns:1fr;margin:-6px 0 0}
+    .field{border-left:none;border-top:1px solid var(--rule)}
+    .field:first-child{border-top:none}
+    .step,.certstep{grid-template-columns:52px 1fr}
+    .spine b{font-size:28px}
+    .inner{grid-template-columns:44px 1fr;gap:14px;padding:18px 16px}
+    .icon{width:44px;height:44px}
+    .commit{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:14px;margin-top:4px}
+    .commit em{text-align:left;max-width:none}
+    .stamp{font-size:24px;right:12px;bottom:8px}
+    .tracker{flex-wrap:wrap}
+    .bar{order:3;flex-basis:100%}
+    .certbody{padding:18px 16px 20px}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important} .step.done .stamp{transform:rotate(-9deg)} }
+
+  @media print{
+    body{background:#fff;font-size:12pt}
+    .wrap{padding:0;max-width:none}
+    .tracker,.certbtn,.certout .after,.locked,.err,.prompthead .btn{display:none!important}
+    .masthead,.last{background:#fff;color:#000;border:2px solid #000}
+    .masthead::after{border-color:#000}
+    .eyebrow,.masthead p,.subtitle,.last p{color:#000}
+    h1 em{color:#000}
+    .intake .field:first-child{background:#fff}
+    .spine{background:#fff;color:#000;border-right:2px solid #000}
+    .spine b,.certstep .spine svg{color:#000}
+    .step,.certstep{border:1.5px solid #000;break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+    .step,.inner{opacity:1!important}
+    .step.waiting{opacity:1}
+    .lockbar{display:none!important}
+    .stamp{display:none}
+    .commit input,.subs input{background:#fff!important;border-color:#000!important}
+    .commit input::after,.subs input::after{display:none!important}
+    .icon{color:#000}
+    mark{background:none;text-decoration:underline}
+    .helper .out b{background:none;border:1px solid #000}
+    .prompt{background:#fff;color:#000;border:1px solid #000}
+    .condonly{display:block!important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow">Standard procedure · pre-filing</p>
+    <h1>Before you <em>file</em></h1>
+    <p class="subtitle">In this order, every time</p>
+    <p>The steps below unlock one at a time, because the order is the point. Nothing gets converted, saved as final, or filed until the checks above it are done.</p>
+  </header>
+
+  <div class="intake">
+    <div class="field"><label for="f-name">Your name — first</label><input id="f-name" type="text" placeholder="First and last name" autocomplete="name"></div>
+    <div class="field"><label for="doc">What you're filing</label><input id="doc" type="text" placeholder="Opposition to Motion to Compel"></div>
+    <div class="field"><label for="matter">Client / matter</label><input id="matter" type="text" placeholder="Matter name"></div>
+    <div class="field"><label for="fdate">Date filed</label><input id="fdate" type="text" placeholder="MM / DD / YYYY"></div>
+  </div>
+
+  <section class="rulebox">
+    <h3>Read this first</h3>
+    <p>Everything here happens <b>before</b> the document becomes final. Once it's converted to PDF and filed, an error stops being a typo and becomes part of the record.</p>
+    <p><b>Proofread, then AI, then citations, then save, then convert, then file.</b> Do not reorder these. Every step out of order creates a version of the document that doesn't match the one that got filed — which is the problem this checklist exists to prevent.</p>
+  </section>
+
+  <div class="tracker">
+    <div class="count"><span id="n">0</span> of 8 done</div>
+    <div class="bar"><i id="fill" style="width: 0%;"></i></div>
+    <button class="btn" id="reset" type="button">New filing</button>
+    <button class="btn" id="print" type="button">Print</button>
+  </div>
+
+  <!-- 1 -->
+  <section class="step" data-step="">
+    <div class="lockbar" data-lock=""></div>
+    <div class="spine"><b>1</b></div>
+    <div class="inner">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 8h28l12 12v30a2 2 0 01-2 2H12a2 2 0 01-2-2V10a2 2 0 012-2z"></path><path d="M40 8v12h12"></path>
+          <path d="M18 30h20M18 38h14"></path><circle cx="41" cy="44" r="10"></circle><path d="M48 51l7 7"></path>
+        </svg>
+      </div>
+      <div>
+        <p class="label">Step 1 · your eyes, before any tool</p>
+        <h2>Read it and proofread it yourself</h2>
+        <p class="how">Read the whole document, start to finish, <strong>slowly.</strong> Not the parts that changed — all of it. Skimming something you already know the contents of is how errors survive to the court.</p>
+        <p class="how">The AI in step 2 is a second pass. It is not this step, and it does not replace this step.</p>
+        <ul class="subs">
+          <li><label><input type="checkbox" data-sub=""><span><b>I read the entire document, start to finish</b><i>Out loud or slowly. If you can't remember reading a section, you didn't.</i></span></label></li>
+          <li><label><input type="checkbox" data-sub=""><span><b>Caption checked: court, case number, party names, judge</b><i>A wrong case number on a correct brief is still a wrong filing.</i></span></label></li>
+          <li><label><input type="checkbox" data-sub=""><span><b>Dates, numbers and dollar figures checked against the source</b><i>Including dates inside quotes and in the certificate of service.</i></span></label></li>
+          <li><label><input type="checkbox" data-sub=""><span><b>Cross-references, exhibit numbers and section numbering all line up</b><i>Exhibit letters shift when an exhibit is added or dropped.</i></span></label></li>
+          <li><label><input type="checkbox" data-sub=""><span><b>Signature block and certificate of service are correct and current</b><i>Right attorney, right bar number, right date, right service list.</i></span></label></li>
+        </ul>
+      </div>
+      <div class="commit"><input type="checkbox" data-main="" aria-label="Step 1 done: proofread by me" disabled=""><em>5 left above</em></div>
+    </div>
+    <div class="stamp">Handled</div>
+  </section>
+
+  <!-- 2 -->
+  <section class="step waiting" data-step="">
+    <div class="lockbar" data-lock="">Locked — finish step 1 first</div>
+    <div class="spine"><b>2</b></div>
+    <div class="inner">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="12" y="18" width="40" height="32" rx="6"></rect><path d="M32 8v10M22 32h.01M42 32h.01"></path>
+          <path d="M24 41h16"></path><path d="M6 28v10M58 28v10"></path>
+        </svg>
+      </div>
+      <div>
+        <p class="label">Step 2 · second pass, not first</p>
+        <h2>Run it through AI</h2>
+        <p class="how">Use a firm-approved tool, and use <strong>this exact prompt</strong> — it keeps the AI on typos and obvious errors instead of rewriting our argument.</p>
+        <div class="prompthead">
+          <span>Copy this prompt</span>
+          <button class="btn" id="copyprompt" type="button">Copy the prompt</button>
+        </div>
+        <div class="prompt" id="promptText">You are proofreading a legal document that is about to be filed with a court. Do not rewrite it, do not improve the style, and do not comment on strategy or legal argument.
+
+Find only:
+1. Spelling errors.
+2. Grammar and punctuation errors.
+3. Obvious errors and internal inconsistencies — wrong or inconsistent names, dates, dollar figures, party designations, case numbers; cross-references to sections or exhibits that do not match; numbering that skips or repeats; duplicated words; missing words.
+
+For each item, give me: the text exactly as written, where it appears, and the correction you suggest.
+
+If something looks wrong but you are not certain, list it separately under "flag for a human."
+
+Do not change the document. Return a list only.</div>
+        <div class="helper">
+          <label for="aitool">Which AI you used</label>
+          <input id="aitool" type="text" placeholder="Approved tool name">
+          <p class="note">Approved tools only. This is a client document — if you aren't certain a tool is cleared for client material, ask before you paste anything into it.</p>
+        </div>
+        <ul class="subs">
+          <li><label><input type="checkbox" data-sub=""><span><b>Ran the document through the AI using the prompt above</b></span></label></li>
+          <li><label><input type="checkbox" data-sub=""><span><b>I looked at every item it flagged and decided on each one</b><i>Fixed it, or decided it was fine. Don't accept a change you don't understand.</i></span></label></li>
+          <li><label><input type="checkbox" data-sub=""><span><b>Anything substantive went to the attorney, not fixed by me</b><i>Typos are yours. Arguments, dates, and legal conclusions are not.</i></span></label></li>
+          <li><label><input type="checkbox" data-sub=""><span><b>Nothing else in the document changed</b><i>Confirm the AI didn't quietly reword anything you didn't approve.</i></span></label></li>
+        </ul>
+      </div>
+      <div class="commit"><input type="checkbox" data-main="" data-require="#aitool" data-reqnote="Name the tool" aria-label="Step 2 done: AI pass complete" disabled=""><em>Step 1 first</em></div>
+    </div>
+    <div class="stamp">Handled</div>
+  </section>
+
+  <!-- 3 -->
+  <section class="step waiting" data-step="">
+    <div class="lockbar" data-lock="">Locked — finish step 2 first</div>
+    <div class="spine"><b>3</b></div>
+    <div class="inner">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 12h32v40H20z"></path><path d="M12 20V52a4 4 0 004 4h28"></path>
+          <path d="M28 24h16M28 32h16"></path><path d="M28 42l4 4 8-9"></path>
+        </svg>
+      </div>
+      <div>
+        <p class="label">Step 3 · every quote, every cite</p>
+        <h2>Run Lexis Quote Check</h2>
+        <p class="how">Run the document through <strong>Lexis Quote Check</strong> and work through everything it returns. A misquoted authority is worse than a typo — it's a credibility problem, and the other side will find it.</p>
+        <ul class="subs">
+          <li><label><input type="checkbox" data-sub=""><span><b>Quote Check run on the current version of the document</b><i>The version you just finished fixing, not an earlier draft.</i></span></label></li>
+          <li><label><input type="checkbox" data-sub=""><span><b>Every quotation matches the source word for word</b><i>Including ellipses, brackets, emphasis, and internal citations.</i></span></label></li>
+          <li><label><input type="checkbox" data-sub=""><span><b>Every citation is accurate and properly formatted</b><i>Reporter, volume, page, year, court.</i></span></label></li>
+          <li><label><input type="checkbox" data-sub=""><span><b>Pin cites point to the actual page the material is on</b></span></label></li>
+          <li><label><input type="checkbox" data-sub=""><span><b>Nothing we rely on has been reversed, overruled, or negatively treated</b><i>If anything looks off, that goes to the attorney immediately — don't fix a citation to a case that no longer says what we said it says.</i></span></label></li>
+        </ul>
+      </div>
+      <div class="commit"><input type="checkbox" data-main="" aria-label="Step 3 done: citations checked" disabled=""><em>Step 2 first</em></div>
+    </div>
+    <div class="stamp">Handled</div>
+  </section>
+
+  <!-- 4 -->
+  <section class="step waiting" data-step="">
+    <div class="lockbar" data-lock="">Locked — finish step 3 first</div>
+    <div class="spine"><b>4</b></div>
+    <div class="inner">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 6h24l14 14v38a2 2 0 01-2 2H14a2 2 0 01-2-2V8a2 2 0 012-2z"></path><path d="M38 6v14h14"></path>
+          <path d="M20 34l5 14 5-11 5 11 5-14"></path>
+        </svg>
+      </div>
+      <div>
+        <p class="label">Step 4 · now it's final</p>
+        <h2>Save the final Word version — both places</h2>
+        <p class="how">Only now does the document become the final Word version. Save it to <strong>SharePoint and to Clio.</strong> Both. Not one and then the other tomorrow.</p>
+        <div class="helper">
+          <p class="out">Name the Word file this:<b id="docxout">Fill in the blanks at the top</b></p>
+        </div>
+        <ul class="subs">
+          <li><label><input type="checkbox" data-sub=""><span><b>Saved to SharePoint, named as shown above</b></span></label></li>
+          <li><label><input type="checkbox" data-sub=""><span><b>Saved to Clio under the correct client and matter</b><i>Two matters for the same client are not interchangeable. Read the matter name twice.</i></span></label></li>
+          <li><label><input type="checkbox" data-sub=""><span><b>This is the version that will be filed, word for word</b><i>Any change after this point means you start step 1 again.</i></span></label></li>
+        </ul>
+      </div>
+      <div class="commit"><input type="checkbox" data-main="" aria-label="Step 4 done: final Word saved to both" disabled=""><em>Step 3 first</em></div>
+    </div>
+    <div class="stamp">Handled</div>
+  </section>
+
+  <!-- 5 -->
+  <section class="step waiting" data-step="">
+    <div class="lockbar" data-lock="">Locked — finish step 4 first</div>
+    <div class="spine"><b>5</b></div>
+    <div class="inner">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 8v28M22 28l10 10 10-10"></path><path d="M10 44v8a4 4 0 004 4h36a4 4 0 004-4v-8"></path>
+        </svg>
+      </div>
+      <div>
+        <p class="label">Step 5 · convert, look, file</p>
+        <h2>Convert to PDF and file it</h2>
+        <p class="how">Make the PDF from the final Word version you just saved. Then <strong>open the PDF and look at it</strong> before you file — conversion breaks things: fonts shift, tables split, footnotes move, exhibit stamps land on top of text.</p>
+        <ul class="subs">
+          <li><label><input type="checkbox" data-sub=""><span><b>PDF created from the saved final Word version</b><i>Not from an open copy with unsaved edits in it.</i></span></label></li>
+          <li><label><input type="checkbox" data-sub=""><span><b>I opened the PDF and paged through it</b><i>Check page breaks, tables, footnotes, signature page, and exhibit numbering.</i></span></label></li>
+          <li><label><input type="checkbox" data-sub=""><span><b>Filed with the court</b></span></label></li>
+        </ul>
+      </div>
+      <div class="commit"><input type="checkbox" data-main="" aria-label="Step 5 done: converted and filed" disabled=""><em>Step 4 first</em></div>
+    </div>
+    <div class="stamp">Handled</div>
+  </section>
+
+  <!-- 6 -->
+  <section class="step waiting" data-step="">
+    <div class="lockbar" data-lock="">Locked — finish step 5 first</div>
+    <div class="spine"><b>6</b></div>
+    <div class="inner">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 6h24l14 14v38a2 2 0 01-2 2H14a2 2 0 01-2-2V8a2 2 0 012-2z"></path><path d="M38 6v14h14"></path>
+          <circle cx="32" cy="40" r="9"></circle><path d="M28 40l3 3 6-6"></path>
+        </svg>
+      </div>
+      <div>
+        <p class="label">Step 6 · the moment it comes back</p>
+        <h2>Distribute the file-stamped copy</h2>
+        <p class="how">The stamped copy is the proof. It goes to three places the same day it comes back — not tomorrow, not when you get around to it.</p>
+        <div class="helper">
+          <p class="out">Name the stamped PDF this:<b id="pdfout">Fill in the blanks at the top</b></p>
+        </div>
+        <ul class="subs">
+          <li><label><input type="checkbox" data-sub=""><span><b>File-stamped copy saved to Clio</b><i>With the stamp page included. A PDF without the stamp proves nothing.</i></span></label></li>
+          <li><label><input type="checkbox" data-sub=""><span><b>File-stamped copy sent to the client</b><i>With one line in plain English saying what it is.</i></span></label></li>
+          <li><label><input type="checkbox" data-sub=""><span><b>Posted in the case channel in Slack</b></span></label></li>
+        </ul>
+      </div>
+      <div class="commit"><input type="checkbox" data-main="" aria-label="Step 6 done: stamped copy distributed" disabled=""><em>Step 5 first</em></div>
+    </div>
+    <div class="stamp">Handled</div>
+  </section>
+
+  <!-- 7 -->
+  <section class="step waiting" data-step="">
+    <div class="lockbar" data-lock="">Locked — finish step 6 first</div>
+    <div class="spine"><b>7</b></div>
+    <div class="inner">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="32" cy="32" r="24"></circle><path d="M8 32h48M32 8c6 7 9 15 9 24s-3 17-9 24c-6-7-9-15-9-24s3-17 9-24z"></path>
+        </svg>
+      </div>
+      <div>
+        <p class="label">Step 7 · only if both are true</p>
+        <h2>Add it to the case web page</h2>
+        <p class="how">If the case has a page on the site <strong>and</strong> this is an important filing, it goes up. If you're not sure whether it counts as important, ask — don't decide by default in either direction.</p>
+        <div class="yesno">
+          <label><input type="radio" name="web" value="yes"><span>Yes — page exists, filing matters</span></label>
+          <label><input type="radio" name="web" value="no"><span>No</span></label>
+        </div>
+        <div class="na" id="webna">Not applicable — nothing else needed in this step.</div>
+        <div class="condonly" id="webblock">
+          <ul class="subs">
+            <li><label><input type="checkbox" data-csub=""><span><b>Stamped PDF added to the case page</b></span></label></li>
+            <li><label><input type="checkbox" data-csub=""><span><b>Listed with its date and a plain-English description</b><i>So a reader knows what it is without opening it.</i></span></label></li>
+            <li><label><input type="checkbox" data-csub=""><span><b>Link posted in the case channel</b><i>And to the client and Jack, if it's a high-profile matter.</i></span></label></li>
+          </ul>
+        </div>
+      </div>
+      <div class="commit"><input type="checkbox" data-main="" data-condopt="web" aria-label="Step 7 done" disabled=""><em>Step 6 first</em></div>
+    </div>
+    <div class="stamp">Handled</div>
+  </section>
+
+  <!-- 8 -->
+  <section class="step think waiting" data-step="">
+    <div class="lockbar" data-lock="">Locked — finish step 7 first</div>
+    <div class="spine"><b>8</b></div>
+    <div class="inner">
+      <div class="icon" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 6a18 18 0 00-10 33v7h20v-7A18 18 0 0032 6z"></path><path d="M25 53h14M27 59h10"></path><path d="M32 39V27M32 27l-5-5M32 27l5-5"></path>
+        </svg>
+      </div>
+      <div>
+        <p class="label">Step 8 · the part that isn't on a checklist</p>
+        <h2>Anticipate needs and questions</h2>
+        <p class="how">This is not a "checklist job" — <strong>you are paid to think. So think.</strong> Think about what you are doing. Think about why.</p>
+        <p class="how">Now try to anticipate what the attorneys will ask you, what they might need, and what the next step is likely to be. Write down what you think the next couple of steps are.</p>
+        <div class="thinkbox">
+          <label for="nextsteps">What I think happens next — and what the attorneys will probably ask for</label>
+          <textarea id="nextsteps" rows="5" placeholder="Examples: their reply is due in 14 days, which I&#39;ve calendared. Quote Check flagged that one case has been distinguished twice since we last cited it — I sent that to Marc. The PDF conversion moved footnote 12, so if we amend this we should fix the table first. The client will probably ask whether there&#39;s a hearing."></textarea>
+          <p class="hint">Anything Quote Check or the AI raised that an attorney should know about goes here too.</p>
+        </div>
+      </div>
+      <div class="commit"><input type="checkbox" data-main="" data-require="#nextsteps" data-reqnote="Write it out first" aria-label="Step 8 done" disabled=""><em>Step 7 first</em></div>
+    </div>
+    <div class="stamp">Handled</div>
+  </section>
+
+  <!-- certification -->
+  <section class="certstep">
+    <div class="spine" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="26" r="17"></circle><path d="M24 26l6 6 12-13"></path><path d="M22 42l-4 16 14-7 14 7-4-16"></path>
+      </svg>
+    </div>
+    <div class="certbody">
+      <p class="label">Last step · sign off</p>
+      <h2>Certify and post it in Slack</h2>
+      <p class="how">When all eight boxes are checked, click the button. It makes an image with your name on it. <strong>Screenshot it and post it in the case channel.</strong></p>
+      <div class="locked" id="locked" style="display: flex;">Locked until all 8 steps are checked</div>
+      <button class="certbtn" id="certbtn" type="button" disabled="">I did every step!</button>
+      <p class="err" id="err">Go back to the top and type your name in the yellow box first.</p>
+      <div class="certout" id="certout">
+        <canvas id="cert" width="1200" height="860" role="img" aria-label="Pre-filing certification image"></canvas>
+        <div class="after">
+          <p>Screenshot this and post it in the case channel now. You can also save it as a picture and upload that.</p>
+          <button class="btn" id="save" type="button">Save as image</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="last">
+    <h3>The rule that overrides everything</h3>
+    <p><mark>If you change one word after step 4, you start again at step 1.</mark> The whole point of the order is that the document we saved, the document we converted, and the document we filed are the same document.</p>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  var steps = Array.prototype.slice.call(document.querySelectorAll('[data-step]'));
+  var nEl = document.getElementById('n');
+  var fill = document.getElementById('fill');
+  var certBtn = document.getElementById('certbtn');
+  var locked = document.getElementById('locked');
+  var err = document.getElementById('err');
+  var certOut = document.getElementById('certout');
+  var canvas = document.getElementById('cert');
+  var fName = document.getElementById('f-name');
+  var doc = document.getElementById('doc');
+  var matter = document.getElementById('matter');
+  var fdate = document.getElementById('fdate');
+  var docxOut = document.getElementById('docxout');
+  var pdfOut = document.getElementById('pdfout');
+  var next = document.getElementById('nextsteps');
+  var webRadios = Array.prototype.slice.call(document.querySelectorAll('input[name=web]'));
+
+  function v(el){ return (el.value || '').trim(); }
+
+  function iso(s){
+    var t = String(s).trim();
+    var m = t.match(/^(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{2,4})$/);
+    if(m){
+      var yr = m[3].length === 2 ? '20' + m[3] : m[3];
+      return yr + '-' + ('0'+m[1]).slice(-2) + '-' + ('0'+m[2]).slice(-2);
+    }
+    return /^\d{4}-\d{2}-\d{2}$/.test(t) ? t : t;
+  }
+
+  function updateNames(){
+    var d = iso(v(fdate)) || 'YYYY-MM-DD';
+    var w = v(doc);
+    if(!w){
+      docxOut.textContent = 'Fill in the blanks at the top';
+      pdfOut.textContent = 'Fill in the blanks at the top';
+    } else {
+      docxOut.textContent = 'AS FILED ' + d + ' — ' + w + '.docx';
+      pdfOut.textContent = 'AS FILED ' + d + ' — ' + w + ' (stamped).pdf';
+    }
+  }
+  [doc, matter, fdate].forEach(function(el){ el.addEventListener('input', function(){ updateNames(); refresh(); }); });
+
+  function radioVal(name){
+    var p = Array.prototype.slice.call(document.querySelectorAll('input[name=' + name + ']'))
+      .filter(function(r){ return r.checked; })[0];
+    return p ? p.value : '';
+  }
+
+  function syncWeb(){
+    var val = radioVal('web');
+    document.getElementById('webblock').classList.toggle('on', val === 'yes');
+    document.getElementById('webna').classList.toggle('on', val === 'no');
+    if(val === 'no'){
+      document.querySelectorAll('#webblock [data-csub]').forEach(function(c){ c.checked = false; });
+    }
+  }
+  webRadios.forEach(function(r){ r.addEventListener('change', function(){ syncWeb(); refresh(); }); });
+
+  /* build each step's evaluator */
+  steps.forEach(function(step, i){
+    var main = step.querySelector('[data-main]');
+    var note = step.querySelector('.commit em');
+    var lock = step.querySelector('[data-lock]');
+    var subs = Array.prototype.slice.call(step.querySelectorAll('[data-sub]'));
+    var csubs = Array.prototype.slice.call(step.querySelectorAll('[data-csub]'));
+    var reqs = main.getAttribute('data-require')
+      ? Array.prototype.slice.call(document.querySelectorAll(main.getAttribute('data-require'))) : [];
+    var condName = main.getAttribute('data-condopt');
+
+    step._index = i;
+    step._main = main;
+
+    step._evaluate = function(prevDone){
+      /* sequence gate first */
+      if(!prevDone){
+        step.classList.add('waiting');
+        lock.textContent = 'Locked — finish step ' + i + ' first';
+        main.disabled = true;
+        if(main.checked){ main.checked = false; step.classList.remove('done'); }
+        note.textContent = 'Step ' + i + ' first';
+        return false;
+      }
+      step.classList.remove('waiting');
+
+      var blocked = false, msg = 'Done';
+      var answer = condName ? radioVal(condName) : '';
+
+      if(condName && !answer){
+        blocked = true; msg = 'Answer first';
+      } else if(condName && answer === 'no'){
+        blocked = false; msg = 'Not applicable';
+      } else {
+        var need = condName ? csubs : subs;
+        var left = need.filter(function(s){ return !s.checked; }).length;
+        var needReq = reqs.some(function(r){ return !v(r); });
+        if(needReq){ blocked = true; msg = main.getAttribute('data-reqnote') || 'Fill the blanks'; }
+        else if(left > 0){ blocked = true; msg = left + ' left above'; }
+      }
+
+      main.disabled = blocked;
+      if(blocked && main.checked){ main.checked = false; step.classList.remove('done'); }
+      note.textContent = msg;
+      step.classList.toggle('done', main.checked);
+      return main.checked;
+    };
+
+    subs.concat(csubs).forEach(function(s){ s.addEventListener('change', refresh); });
+    main.addEventListener('change', refresh);
+  });
+
+  next.addEventListener('input', refresh);
+  document.getElementById('aitool').addEventListener('input', refresh);
+
+  function refresh(){
+    var prevDone = true;
+    var done = 0;
+    steps.forEach(function(step){
+      var isDone = step._evaluate(prevDone);
+      if(isDone) done++;
+      prevDone = prevDone && isDone;
+    });
+    nEl.textContent = done;
+    fill.style.width = (done / steps.length * 100) + '%';
+    var all = done === steps.length;
+    certBtn.disabled = !all;
+    locked.style.display = all ? 'none' : 'flex';
+    if(!all){ certOut.classList.remove('on'); err.classList.remove('on'); }
+  }
+
+  /* copy prompt */
+  document.getElementById('copyprompt').addEventListener('click', function(){
+    var btn = this, text = document.getElementById('promptText').textContent;
+    var ok = function(){ var o = btn.textContent; btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = o; }, 1500); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok, fb); } else { fb(); }
+    function fb(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); ok(); }catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* certification image */
+  function wrap(ctx, text, maxW){
+    var words = text.split(' '), lines = [], line = '';
+    for(var i=0;i<words.length;i++){
+      var test = line ? line + ' ' + words[i] : words[i];
+      if(ctx.measureText(test).width > maxW && line){ lines.push(line); line = words[i]; }
+      else { line = test; }
+    }
+    if(line) lines.push(line);
+    return lines;
+  }
+
+  function draw(){
+    var ctx = canvas.getContext('2d');
+    var W = canvas.width, H = canvas.height;
+    var now = new Date();
+    var when = now.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}) +
+               ' at ' + now.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+    var disp = '"Anton","Arial Narrow",Impact,sans-serif';
+    var mono = '"JetBrains Mono",Menlo,Consolas,monospace';
+    var body = '"Inter",Arial,Helvetica,sans-serif';
+
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = '#1B3A6B'; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle = 'rgba(255,255,255,.32)'; ctx.lineWidth = 2;
+    ctx.strokeRect(22,22,W-44,H-44);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#9FB8DD';
+    ctx.font = '700 22px ' + mono;
+    ctx.fillText('P R E - F I L I N G   C H E C K S   C O M P L E T E', 64, 96);
+
+    ctx.fillStyle = '#FFE066';
+    var size = 96;
+    ctx.font = '400 ' + size + 'px ' + disp;
+    var nm = (v(fName) || 'NAME NOT ENTERED').toUpperCase();
+    while(ctx.measureText(nm).width > W - 128 && size > 40){ size -= 4; ctx.font = '400 ' + size + 'px ' + disp; }
+    ctx.fillText(nm, 64, 196);
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '400 46px ' + disp;
+    ctx.fillText('COMPLETED ALL EIGHT STEPS', 64, 254);
+
+    ctx.font = '400 25px ' + body;
+    ctx.fillStyle = '#D6E1F1';
+    var y = 312;
+    [
+      'Filed:  ' + (v(doc) || '(not entered)'),
+      'Matter:  ' + (v(matter) || '(not entered)'),
+      'Date filed:  ' + (v(fdate) || '(not entered)'),
+      'Proofread by me, AI pass, Lexis Quote Check:  yes',
+      'Final Word saved to SharePoint and Clio:  yes',
+      'Stamped copy to Clio, client, and Slack:  yes',
+      'Certified:  ' + when
+    ].forEach(function(t){
+      wrap(ctx, t, W - 250).forEach(function(l){ ctx.fillText(l, 64, y); y += 33; });
+    });
+
+    var nx = v(next);
+    if(nx){
+      var boxTop = y + 6;
+      ctx.strokeStyle = 'rgba(255,224,102,.55)'; ctx.lineWidth = 2;
+      ctx.fillStyle = '#9FB8DD';
+      ctx.font = '700 20px ' + mono;
+      ctx.fillText('W H A T   H A P P E N S   N E X T', 64, boxTop + 32);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '400 25px ' + body;
+      var all = wrap(ctx, nx.replace(/\s+/g,' '), W - 190);
+      var shown = all.slice(0,4);
+      var ny = boxTop + 72;
+      shown.forEach(function(l, i){
+        if(i === 3 && all.length > 4) l = l + ' …';
+        ctx.fillText(l, 64, ny); ny += 34;
+      });
+      ctx.strokeRect(48, boxTop, W - 96, (ny - 34) - boxTop + 26);
+    }
+
+    ctx.save();
+    ctx.translate(W - 190, 196);
+    ctx.rotate(-10 * Math.PI/180);
+    ctx.strokeStyle = '#E5564D'; ctx.lineWidth = 7;
+    ctx.strokeRect(-95,-50,190,100);
+    ctx.fillStyle = '#E5564D';
+    ctx.font = '400 54px ' + disp;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('FILED', 0, 6);
+    ctx.restore();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+
+    ctx.fillStyle = '#FFE066';
+    ctx.fillRect(0, H - 104, W, 104);
+    ctx.fillStyle = '#16203A';
+    ctx.font = '400 40px ' + disp;
+    ctx.fillText('SCREENSHOT THIS AND POST IT IN SLACK', 64, H - 40);
+  }
+
+  certBtn.addEventListener('click', function(){
+    if(!v(fName)){
+      err.classList.add('on');
+      fName.focus();
+      fName.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    err.classList.remove('on');
+    var go = function(){ draw(); certOut.classList.add('on'); certOut.scrollIntoView({behavior:'smooth', block:'center'}); };
+    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(go).catch(go); } else { go(); }
+  });
+
+  document.getElementById('save').addEventListener('click', function(){
+    var a = document.createElement('a');
+    var slug = (v(fName) || 'prefiling').replace(/[^a-z0-9]+/gi,'-').toLowerCase();
+    a.download = slug + '-prefiling-certification.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    document.querySelectorAll('input[type=checkbox], input[type=radio]').forEach(function(c){ c.checked = false; });
+    document.querySelectorAll('input[type=text], textarea').forEach(function(f){ f.value = ''; });
+    certOut.classList.remove('on');
+    err.classList.remove('on');
+    syncWeb(); updateNames(); refresh();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  document.getElementById('print').addEventListener('click', function(){ window.print(); });
+
+  syncWeb(); updateNames(); refresh();
+})();
+</script>
+
+
+</body></html>
